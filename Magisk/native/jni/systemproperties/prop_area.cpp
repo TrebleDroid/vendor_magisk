@@ -37,6 +37,10 @@
 
 #include <new>
 
+#ifndef __BIONIC_ALIGN
+#define __BIONIC_ALIGN(__value, __alignment) (((__value) + (__alignment) - 1) & ~((__alignment) - 1))
+#endif
+
 #include <async_safe/log.h>
 
 #include "system_properties/prop_area.h"
