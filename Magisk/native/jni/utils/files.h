@@ -3,7 +3,7 @@
 #define do_align(p, a)  (((p) + (a) - 1) / (a) * (a))
 #define align_off(p, a) (do_align(p, a) - (p))
 
-struct file_attr {
+struct magisk_file_attr {
 	struct stat st;
 	char con[128];
 };
@@ -20,12 +20,12 @@ void mv_f(const char *source, const char *destination);
 void mv_dir(int src, int dest);
 void cp_afc(const char *source, const char *destination);
 void link_dir(int src, int dest);
-int getattr(const char *path, struct file_attr *a);
-int getattrat(int dirfd, const char *name, struct file_attr *a);
-int fgetattr(int fd, struct file_attr *a);
-int setattr(const char *path, struct file_attr *a);
-int setattrat(int dirfd, const char *name, struct file_attr *a);
-int fsetattr(int fd, struct file_attr *a);
+int getattr(const char *path, struct magisk_file_attr *a);
+int getattrat(int dirfd, const char *name, struct magisk_file_attr *a);
+int fgetattr(int fd, struct magisk_file_attr *a);
+int setattr(const char *path, struct magisk_file_attr *a);
+int setattrat(int dirfd, const char *name, struct magisk_file_attr *a);
+int fsetattr(int fd, struct magisk_file_attr *a);
 void fclone_attr(int sourcefd, int targetfd);
 void clone_attr(const char *source, const char *target);
 void fd_full_read(int fd, void **buf, size_t *size);
